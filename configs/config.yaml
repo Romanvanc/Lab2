@@ -1,0 +1,37 @@
+data:
+  category: "Pets and Animals"
+  classes:
+    - Dogs
+    - Cats
+    - Small and Furry
+    - Fish
+    - Horses
+    - Birds
+  target_per_class: 167
+  random_seed: 42
+  test_size: 0.15
+  val_size: 0.15
+  clip_seconds: 30
+
+features:
+  num_frames: 12
+  image_model: "openai/clip-vit-base-patch32"
+  video_dim: 512
+  audio_dim: 128
+  sample_rate: 16000
+  n_mels: 64
+
+model:
+  hidden_dim: 256
+  nhead: 4
+  num_encoder_layers: 2
+  dim_feedforward: 512
+  dropout: 0.25
+
+training:
+  batch_size: 16
+  epochs: 18
+  learning_rate: 0.0007
+  weight_decay: 0.01
+  patience: 6
+  class_weighting: "sqrt_inverse_frequency"
